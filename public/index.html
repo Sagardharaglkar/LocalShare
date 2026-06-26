@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalShare</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <h1 class="logo">LocalShare</h1>
+      <div class="url-row">
+        <span class="url-label">This device:</span>
+        <a id="currentUrl" class="url-link" href="#" target="_blank"></a>
+      </div>
+    </header>
+
+    <!-- QR Code -->
+    <section class="qr-section" id="qrSection">
+      <p class="qr-label">Scan to connect from another device</p>
+      <img id="qrImage" class="qr-image" src="" alt="QR Code" />
+    </section>
+
+    <!-- Upload Zone -->
+    <section class="section">
+      <h2 class="section-title">Send Files</h2>
+
+      <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="Drop files here or click to choose">
+        <div class="drop-zone-inner">
+          <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 16V4m0 0L8 8m4-4 4 4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round"/>
+          </svg>
+          <p class="drop-text">Drop files here</p>
+          <p class="drop-sub">or</p>
+          <label class="btn btn-secondary" for="fileInput">Choose Files</label>
+          <input type="file" id="fileInput" multiple hidden />
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div id="progressWrap" class="progress-wrap hidden">
+        <div class="progress-bar-track">
+          <div id="progressBar" class="progress-bar-fill"></div>
+        </div>
+        <span id="progressLabel" class="progress-label">0%</span>
+      </div>
+    </section>
+
+    <!-- File List -->
+    <section class="section">
+      <h2 class="section-title">Files</h2>
+      <div id="fileList" class="file-list">
+        <p id="fileEmpty" class="empty-state">No files yet — drop one above</p>
+      </div>
+    </section>
+
+    <!-- Text Share -->
+    <section class="section">
+      <h2 class="section-title">Share Text</h2>
+      <div class="text-input-row">
+        <textarea id="textInput" class="text-input" rows="3" placeholder="Paste or type text to share…"></textarea>
+        <button id="shareTextBtn" class="btn btn-primary">Share</button>
+      </div>
+      <div id="textFeed" class="text-feed">
+        <p id="textEmpty" class="empty-state">No snippets yet</p>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
